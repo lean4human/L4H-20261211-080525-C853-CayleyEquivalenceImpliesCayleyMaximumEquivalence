@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $r$, write $[r]=\\{1,\\ldots,r\\}$, with $[0]=\\varnothing$. A Cayley permutation is a word of positive integers whose set of letters is $[k]$ for some $k\\ge 0$. Its maximum letter is $k$, with the empty word assigned maximum zero.",
+      "id": "cayley-words",
+      "lean_fragment": "  let rankedWord (n k : ℕ) := {w : Fin n → Fin k // Function.Surjective w}\n  let cayleyWord (n : ℕ) := Σ k : ℕ, rankedWord n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $w=w_1\\cdots w_n$ contains the pattern $p=p_1\\cdots p_m$ if there are positions $1\\le a_1<\\cdots<a_m\\le n$ such that for every $1\\le i<j\\le m$,\n$$\n(w_{a_i}<w_{a_j}\\iff p_i<p_j)\n\\qquad\\text{and}\\qquad\n(w_{a_i}=w_{a_j}\\iff p_i=p_j).\n$$",
+      "id": "pattern-occurrence",
+      "lean_fragment": "  let contains {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k) : Prop :=\n    ∃ positions : Fin m → Fin n, StrictMono positions ∧\n      ∀ i j : Fin m, i < j →\n        ((w (positions i) < w (positions j) ↔ p i < p j) ∧\n         (w (positions i) = w (positions j) ↔ p i = p j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word avoids $p$ if it does not contain $p$. Let $\\mathrm{Cay}(p)[n]$ be the set of length-$n$ Cayley permutations avoiding $p$",
+      "id": "avoidance-and-totals",
+      "lean_fragment": "  let totalCount {m : ℕ} (p : cayleyWord m) (n : ℕ) : ℕ :=\n    Nat.card {w : cayleyWord n // ¬ contains p.2.1 w.2.1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": ", and let $\\mathrm{Cay}_k(p)[n]$ be the subset with maximum letter exactly $k$.",
+      "id": "exact-maximum-avoidance",
+      "lean_fragment": "  let exactCount {m : ℕ} (p : cayleyWord m) (n k : ℕ) : ℕ :=\n    Nat.card {w : rankedWord n k // ¬ contains p.2.1 w.1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The patterns $p$ and $q$ are Cayley permutations of the same length. The hypothesis is equality of the total avoidance counts at every host length $n\\ge 0$, with all maximum letters included in each total.",
+      "id": "common-length-and-hypothesis",
+      "lean_fragment": "  ∀ (m : ℕ) (p q : cayleyWord m),\n    (∀ n : ℕ, totalCount p n = totalCount q n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $m\\ge 0$ and every pair of length-$m$ Cayley patterns $p,q$,\n$$\n\\left(\\forall n\\ge 0,\\quad |\\mathrm{Cay}(p)[n]|=|\\mathrm{Cay}(q)[n]|\\right)\n\\quad\\Longrightarrow\\quad\n\\left(\\forall n,k\\ge 0,\\quad |\\mathrm{Cay}_k(p)[n]|=|\\mathrm{Cay}_k(q)[n]|\\right)?\n$$",
+      "id": "implication-and-conclusion",
+      "lean_fragment": "  ∀ (m : ℕ) (p q : cayleyWord m),\n    (∀ n : ℕ, totalCount p n = totalCount q n) →\n    ∀ n k : ℕ, exactCount p n k = exactCount q n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbc77d7e31d67b1156e0ef1a5d8f4914a86013fe",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the entire implication for equally long Cayley patterns, using scattered occurrences and every nonnegative host length and largest letter.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst, and Hannah Golab posed Conjecture Eight dot Six and reported finite evidence for a candidate counterexample in their journal article.",
+      "motivation": "Total avoidance counts combine groups of words with different largest letters. The conjecture asks whether equality of those totals at every length forces equality within each group.",
+      "statement": "For each nonnegative integer $r$, write $[r]=\\{1,\\ldots,r\\}$, with $[0]=\\varnothing$. A Cayley permutation is a word of positive integers whose set of letters is $[k]$ for some $k\\ge 0$. Its maximum letter is $k$, with the empty word assigned maximum zero.\n\nA word $w=w_1\\cdots w_n$ contains the pattern $p=p_1\\cdots p_m$ if there are positions $1\\le a_1<\\cdots<a_m\\le n$ such that for every $1\\le i<j\\le m$,\n$$\n(w_{a_i}<w_{a_j}\\iff p_i<p_j)\n\\qquad\\text{and}\\qquad\n(w_{a_i}=w_{a_j}\\iff p_i=p_j).\n$$\nThe word avoids $p$ if it does not contain $p$. Let $\\mathrm{Cay}(p)[n]$ be the set of length-$n$ Cayley permutations avoiding $p$, and let $\\mathrm{Cay}_k(p)[n]$ be the subset with maximum letter exactly $k$.\n\nIs it true that for every $m\\ge 0$ and every pair of length-$m$ Cayley patterns $p,q$,\n$$\n\\left(\\forall n\\ge 0,\\quad |\\mathrm{Cay}(p)[n]|=|\\mathrm{Cay}(q)[n]|\\right)\n\\quad\\Longrightarrow\\quad\n\\left(\\forall n,k\\ge 0,\\quad |\\mathrm{Cay}_k(p)[n]|=|\\mathrm{Cay}_k(q)[n]|\\right)?\n$$",
+      "title": "Does Cayley equivalence imply Cayley-max-equivalence?"
+    },
+    "zh": {
+      "contribution": "冻结目标完整刻画等长凯莱模式之间的这一蕴含。模式出现采用散布子序列，并量化所有非负宿主长度和确切最大字母。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 与 Hannah Golab 在期刊论文中提出猜想八点六，并报告了候选反例的有限计算。",
+      "motivation": "规避总数把最大字母不同的词合在一起计数。该猜想问各长度的总数相等是否会迫使按确切最大字母分组后的计数也逐组相等。",
+      "statement": "对每个非负整数 $r$，记 $[r]=\\{1,\\ldots,r\\}$，其中 $[0]=\\varnothing$。凯莱排列是一个正整数词，其字母集合恰为某个 $k\\ge 0$ 对应的 $[k]$。其最大字母为 $k$，约定空词的最大字母为零。\n\n如果存在位置 $1\\le a_1<\\cdots<a_m\\le n$，使得对每个 $1\\le i<j\\le m$ 都有\n$$\n(w_{a_i}<w_{a_j}\\iff p_i<p_j)\n\\qquad\\text{且}\\qquad\n(w_{a_i}=w_{a_j}\\iff p_i=p_j),\n$$\n则称词 $w=w_1\\cdots w_n$ 包含模式 $p=p_1\\cdots p_m$。若不包含，则称 $w$ 规避 $p$。记 $\\mathrm{Cay}(p)[n]$ 为长度为 $n$ 且规避 $p$ 的凯莱排列集合，记 $\\mathrm{Cay}_k(p)[n]$ 为其中最大字母恰为 $k$ 的子集。\n\n对每个 $m\\ge 0$ 及任意一对长度为 $m$ 的凯莱模式 $p,q$，下列蕴含是否成立？\n$$\n\\left(\\forall n\\ge 0,\\quad |\\mathrm{Cay}(p)[n]|=|\\mathrm{Cay}(q)[n]|\\right)\n\\quad\\Longrightarrow\\quad\n\\left(\\forall n,k\\ge 0,\\quad |\\mathrm{Cay}_k(p)[n]|=|\\mathrm{Cay}_k(q)[n]|\\right)\n$$",
+      "title": "凯莱等价是否蕴含凯莱最大值等价？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080525-C853-CayleyEquivalenceImpliesCayleyMaximumEquivalence",
+  "review_scope": {
+    "boundary_cases": "The unique empty word is represented at length zero and maximum zero. The maximum is positive at positive lengths and bounded by host length.",
+    "correspondence": {
+      "conclusion": "For every nonnegative host length and every shared exact maximum, the corresponding two avoidance counts must be equal.",
+      "correspondence": "The positive shift from finite indices gives the original alphabet, and a strictly monotone index map realizes scattered containment with both relations preserved.",
+      "definitions": "The article defines packed positive words on pages 267 and 268, scattered occurrence and avoidance on page 280, and the two counting equivalences on page 293.",
+      "hypotheses": "Both patterns have one shared length. Their total avoidance counts agree at every nonnegative host length across all possible largest letters.",
+      "reviewer": "site-review-73WMrCbb9hwqYn9jq7lqdU_YycaYcZxZJUEfNTA87RM",
+      "scope": "The frozen statement covers the whole numbered conjecture, with both equivalences expanded. The two pattern maxima may differ.",
+      "source_statement": "The common preamble and Conjecture Eight dot Six on printed page 295 ask whether Cayley equivalence entails Cayley-max-equivalence for equally long Cayley patterns."
+    },
+    "dependencies": "Mathlib supplies finite indices, surjectivity, strict monotonicity, and natural cardinalities for the definitions in the target.",
+    "domains": "Pattern length, host length, and maximum index range over the natural numbers. A Cayley word uses exactly the letters of its initial alphabet.",
+    "nonvacuity": "Identical packed patterns satisfy the antecedent at every length. The one-letter word witnesses a populated positive layer.",
+    "preparer": "site-publication-dbc77d7e31d67b1156e0ef1a5d8f4914a86013fe",
+    "reviewer": "site-review-73WMrCbb9hwqYn9jq7lqdU_YycaYcZxZJUEfNTA87RM",
+    "source_sha256": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409",
+    "target_digest": "0e042cdee2f2e90ab99df95936d4ba863cd0a32c6fbefb5d54b376ef395cbf43"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Eight, Conjecture Eight dot Six and the common pattern-length preamble, printed page 295",
+    "path": "README.md",
+    "prior_credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst, and Hannah Golab posed the conjecture and reported the finite calculations for their candidate counterexample.",
+    "revision": "dbc77d7e31d67b1156e0ef1a5d8f4914a86013fe",
+    "sha256": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409"
+  },
+  "source_digest": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409",
+  "sources": {
+    "README.md": {
+      "sha256": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let rankedWord (n k : ℕ) := {w : Fin n → Fin k // Function.Surjective w}\n  let cayleyWord (n : ℕ) := Σ k : ℕ, rankedWord n k\n  let contains {m n a k : ℕ} (p : Fin m → Fin a) (w : Fin n → Fin k) : Prop :=\n    ∃ positions : Fin m → Fin n, StrictMono positions ∧\n      ∀ i j : Fin m, i < j →\n        ((w (positions i) < w (positions j) ↔ p i < p j) ∧\n         (w (positions i) = w (positions j) ↔ p i = p j))\n  let totalCount {m : ℕ} (p : cayleyWord m) (n : ℕ) : ℕ :=\n    Nat.card {w : cayleyWord n // ¬ contains p.2.1 w.2.1}\n  let exactCount {m : ℕ} (p : cayleyWord m) (n k : ℕ) : ℕ :=\n    Nat.card {w : rankedWord n k // ¬ contains p.2.1 w.1}\n  ∀ (m : ℕ) (p q : cayleyWord m),\n    (∀ n : ℕ, totalCount p n = totalCount q n) →\n    ∀ n k : ℕ, exactCount p n k = exactCount q n k\n",
+    "state": "preparing",
+    "target_digest": "0e042cdee2f2e90ab99df95936d4ba863cd0a32c6fbefb5d54b376ef395cbf43"
+  },
+  "target_id": "proposition"
+}

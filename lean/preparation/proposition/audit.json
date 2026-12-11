@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word occurs at maximum zero. The upper bound on the size of a surjective alphabet is the word length.",
+      "clause": "cayley-words",
+      "conclusion": "The first component of the dependent sum records the exact maximum and the second records the packed word.",
+      "definitions": "Adding one to each finite index identifies surjective words with positive words whose letters form a full initial segment.",
+      "dependencies": "The encoding uses finite ordered indices and surjectivity from Mathlib. The positive shift preserves order and equality.",
+      "hypotheses": "Surjectivity requires that every letter of the specified alphabet appear. Each pattern may have its own maximum.",
+      "nonvacuity": "The empty word and the one-letter word are both instances. Every positive length admits the all-ones word.",
+      "quantifiers": "Every natural length has its own type of Cayley words. For each length the dependent sum ranges over natural maximum indices.",
+      "scope_and_credit": "The original definition is in the abstract and Section One of the journal article by Cerbai, Claesson, Ernst, and Golab.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pattern has an empty position map and vacuous pair checks. Longer patterns have no map of the required kind.",
+      "clause": "pattern-occurrence",
+      "conclusion": "An occurrence preserves and reflects strict order and equality of all selected pairs of letters, as in order isomorphism.",
+      "definitions": "Strict monotonicity selects a scattered subsequence. The two biconditionals express agreement of strict order and equality.",
+      "dependencies": "The finite index orders are preserved by the positive shift that reads the host and pattern letters.",
+      "hypotheses": "The pattern and host have their own lengths and alphabets. The map takes each pattern position to a position of the host.",
+      "nonvacuity": "The identity map exhibits an occurrence of a packed word in itself. Strictly increasing positions can also skip host letters.",
+      "quantifiers": "The occurrence chooses one position map and then checks both relations for every increasing pair of pattern positions.",
+      "scope_and_credit": "This is the definition in Section Four on printed page 280, including the equality condition for repeated letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sole host of length zero avoids every nonempty pattern and contains the empty pattern.",
+      "clause": "avoidance-and-totals",
+      "conclusion": "Natural cardinality gives a finite total because each fiber is finite and its maximum index is bounded by the host length.",
+      "definitions": "Avoidance is the negation of occurrence. The counted subtype applies that condition to the packed words of the specified length.",
+      "dependencies": "Finiteness follows from the length bound on the surjective alphabet and finiteness of function spaces between finite sets.",
+      "hypotheses": "The counted words satisfy surjectivity and share the specified host length. Each word carries its own maximum.",
+      "nonvacuity": "For a nonempty pattern and a shorter host length, every packed host of that length avoids the pattern.",
+      "quantifiers": "For each packed pattern and natural host length, the total counts the avoiders of that length across all maxima.",
+      "scope_and_credit": "Section Four on page 280 defines the avoidance species. Section Eight on page 293 uses its total count for Cayley equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-maximum layer contains the empty host at length zero. If the maximum exceeds the host length the layer is empty.",
+      "clause": "exact-maximum-avoidance",
+      "conclusion": "Natural cardinality gives the cardinality of the set of avoiders having exactly the specified maximum.",
+      "definitions": "The ranked-word subtype fixes the exact maximum. The auxiliary subtype excludes occurrences of the designated pattern.",
+      "dependencies": "The exact counts use the same occurrence predicate as the total counts. Each ranked-word layer is finite.",
+      "hypotheses": "Both patterns use the same specified host maximum in the comparison. Surjectivity makes all letters of the alphabet present.",
+      "nonvacuity": "At length one and maximum one the one-letter host exists and avoids any pattern of length at least two.",
+      "quantifiers": "The count depends on one host length and one exact maximum index. Both parameters range independently over the natural numbers.",
+      "scope_and_credit": "Section Eight on printed page 293 defines the layer. Lemma Eight dot Two explicitly includes zero in both parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty patterns have zero avoiders at each host length. Zero-length counts agree for every pair of nonempty patterns.",
+      "clause": "common-length-and-hypothesis",
+      "conclusion": "The antecedent requires a length-by-length equality of all the total counts for the fixed pair of patterns.",
+      "definitions": "Equality of total avoidance counts at each host length is the paper’s Cayley equivalence, using all supported maxima.",
+      "dependencies": "The shared packed-word type and the total count definition suffice to specify this premise at all lengths.",
+      "hypotheses": "The premise covers every host length. The two same-length patterns are free to have different maximum letters.",
+      "nonvacuity": "Pairing each pattern with itself satisfies all of the equalities in the premise by reflexivity.",
+      "quantifiers": "The outer quantifiers choose one natural pattern length and two patterns of that length. The premise quantifies every natural host length.",
+      "scope_and_credit": "The shared preamble on printed page 295 and the equivalence definition on page 293 determine the full premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero and maximum zero are included in the quantifiers. Empty and infeasible layers carry their actual cardinalities.",
+      "clause": "implication-and-conclusion",
+      "conclusion": "The conclusion asserts equality of counts in each exact layer. A counterexample would satisfy the total equality and have a differing layer.",
+      "definitions": "Cayley equivalence compares total avoidance counts and Cayley-max-equivalence compares counts in every exact-maximum layer.",
+      "dependencies": "Summing the layers gives the reverse implication. Proposition Eight dot Three identifies the consequent with word equivalence.",
+      "hypotheses": "The arrow takes equality of all total counts for one fixed pair of patterns as its premise.",
+      "nonvacuity": "Reflexive pattern pairs meet the premise and conclusion, including for populated positive exact-maximum layers.",
+      "quantifiers": "The statement covers every pair of equally long packed patterns. For each fixed pair the conclusion checks every host length and exact maximum.",
+      "scope_and_credit": "Cerbai, Claesson, Ernst, and Golab ask for this direction in Conjecture Eight dot Six and report finite evidence for a candidate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f627d80f0a34340eba06b2f84a3685328d111dc9c406aaf34dbb3b7be3d4c2be",
+  "repository": "lean4human/L4H-20261211-080525-C853-CayleyEquivalenceImpliesCayleyMaximumEquivalence",
+  "reviewer_operation": "site-review-73WMrCbb9hwqYn9jq7lqdU_YycaYcZxZJUEfNTA87RM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The common same-length preamble and Conjecture Eight dot Six are preserved together with the definitions on printed pages 267, 268, 280 and 293. Each packed-word domain, occurrence condition, total count, exact-maximum count, shared hypothesis, and implication has a continuous anchor in the frozen manuscript and the Lean target. Lemma Eight dot Two explicitly includes the zero indices. The authors record finite evidence for a candidate counterexample.",
+  "source_digest": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409",
+  "target_id": "proposition"
+}
