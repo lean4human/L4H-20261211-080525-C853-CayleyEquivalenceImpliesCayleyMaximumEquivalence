@@ -24,6 +24,30 @@
           "value": "这个猜想检验等长凯莱模式在各长度上的规避总数，能否确定按确切最大字母分组的规避计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique empty word is represented at length zero and maximum zero. The maximum is positive at positive lengths and bounded by host length.",
+        "correspondence": {
+          "conclusion": "For every nonnegative host length and every shared exact maximum, the corresponding two avoidance counts must be equal.",
+          "correspondence": "The positive shift from finite indices gives the original alphabet, and a strictly monotone index map realizes scattered containment with both relations preserved.",
+          "definitions": "The article defines packed positive words on pages 267 and 268, scattered occurrence and avoidance on page 280, and the two counting equivalences on page 293.",
+          "hypotheses": "Both patterns have one shared length. Their total avoidance counts agree at every nonnegative host length across all possible largest letters.",
+          "reviewer": "site-review-73WMrCbb9hwqYn9jq7lqdU_YycaYcZxZJUEfNTA87RM",
+          "scope": "The frozen statement covers the whole numbered conjecture, with both equivalences expanded. The two pattern maxima may differ.",
+          "source_statement": "The common preamble and Conjecture Eight dot Six on printed page 295 ask whether Cayley equivalence entails Cayley-max-equivalence for equally long Cayley patterns."
+        },
+        "dependencies": "Mathlib supplies finite indices, surjectivity, strict monotonicity, and natural cardinalities for the definitions in the target.",
+        "domains": "Pattern length, host length, and maximum index range over the natural numbers. A Cayley word uses exactly the letters of its initial alphabet.",
+        "evidence": {
+          "audit_sha256": "80b3dfc1ebef79e3399c5c48c37229d750544445223282f9c53fff0e6f1dc2eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f627d80f0a34340eba06b2f84a3685328d111dc9c406aaf34dbb3b7be3d4c2be"
+        },
+        "nonvacuity": "Identical packed patterns satisfy the antecedent at every length. The one-letter word witnesses a populated positive layer.",
+        "preparer": "site-publication-dbc77d7e31d67b1156e0ef1a5d8f4914a86013fe",
+        "reviewer": "site-review-73WMrCbb9hwqYn9jq7lqdU_YycaYcZxZJUEfNTA87RM",
+        "source_sha256": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409",
+        "target_digest": "0e042cdee2f2e90ab99df95936d4ba863cd0a32c6fbefb5d54b376ef395cbf43"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "dbc77d7e31d67b1156e0ef1a5d8f4914a86013fe",
         "sha256": "6b9832399a63b011fb3a096c79f3856ab0ec7951be8f384651135eff103fc409"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e042cdee2f2e90ab99df95936d4ba863cd0a32c6fbefb5d54b376ef395cbf43"
     }
   }
